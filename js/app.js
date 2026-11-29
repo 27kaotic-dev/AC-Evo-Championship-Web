@@ -41,12 +41,12 @@ function dropsApplied() { try { return localStorage.getItem("apply_drops") !== "
 function dropsToggle() {
   const box = h("input", { type: "checkbox", checked: dropsApplied(), onchange: () => {
     try { localStorage.setItem("apply_drops", box.checked ? "1" : "0"); } catch (e) { /* storage blocked */ }
-    if (S.tab === "standings" && S.redrawStandings) S.redrawStandings(); } });
-  return h("label", { class: "check", id: "dropsbox", hidden: true, title: "Only when worst results are dropped. Ticked: the points that count (dropped results taken off). Unticked: the total of every result, dropped ones included. The order of the table does not change." }, box, "Show dropped points");
+    if ((S.tab === "standings" || S.tab === "progress") && S.redrawStandings) S.redrawStandings(); } });
+  return h("label", { class: "check", id: "dropsbox", hidden: true, title: "Only when worst results are dropped. Ticked: the points that count (dropped results taken off). Unticked: the total of every result, dropped ones included. The Points progression chart follows it too." }, box, "Show dropped points");
 }
 function updateDropsToggle() {
   const el = document.getElementById("dropsbox");
-  if (el) el.hidden = !(S.data && S.data.drop_worst && S.tab === "standings" && S.mode === "drivers");
+  if (el) el.hidden = !(S.data && S.data.drop_worst && (S.tab === "standings" || S.tab === "progress") && S.mode === "drivers");
 }
 
 /* ---------------------------------------------------------------- shell */

@@ -189,11 +189,17 @@ function viewProgress() {
     } })), h("div", { class: "chartwrap" }, cv),
     h("div", { class: "hint", text: "Hover a line, or a name in the key, to highlight it and fade the rest." }));
   function draw() {
-    const t = S.mode === "teams", rows = d.standings[S.mode], pg = d.progression[S.mode];
+    const t = S.mode === "teams", pg = d.progression[S.mode];
+    updateDropsToggle();
+    let rows = d.standings[S.mode], ptsOf = pg.pts, placeOf = pg.place;
+    if (!t && d.drop_worst && !dropsApplied() && pg.pts_all) {        // 'Show dropped points' unticked: every result counts, the places follow that total
+      rows = rows.map((r, i) => ({ r, i })).sort((a, b) => (b.r.gross ?? b.r.total) - (a.r.gross ?? a.r.total) || a.i - b.i).map((x) => x.r);
+      ptsOf = pg.pts_all; placeOf = pg.place_all;
+    }
     const n = S.prog.top, use = n ? rows.slice(0, n) : rows, place = S.prog.by === "place";
     const series = [];
     for (const r of use) {
-      const s = place ? pg.place[r.id] : [[0, 0], ...pg.pts[r.id]];
+      const s = place ? placeOf[r.id] : [[0, 0], ...ptsOf[r.id]];
       if (s && s.length) series.push({ label: r.name, color: r.color, pts: s });
     }
     const labels = place ? {} : { 0: "Start" };
@@ -204,6 +210,7 @@ function viewProgress() {
     if (place) chart.setData(series, { xlabels: labels, invert: true, integer: true, yfmt: (v) => `P${pyRound(v)}` });
     else chart.setData(series, { xlabels: labels, integer: true, zero: true });
   }
+  S.redrawStandings = draw;               // the 'Show dropped points' box (app.js) redraws whichever of the two pages is showing
   draw();
   return root;
 }
