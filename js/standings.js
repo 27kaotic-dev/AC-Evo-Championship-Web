@@ -169,6 +169,33 @@ function exportStandingsCsv() {
 }
 
 /* ---------------------------------------------------------------- points progression */
+/* The progression with every result counted (nothing dropped), worked out from the standings cells: the same sums, places and
+   tie-breaks as the desktop program.  Newer exports carry it ready made (pts_all / place_all). */
+function grossProgression(d, pg) {
+  const rows = d.standings.drivers, pts_all = {}, place_all = {}, run = {};
+  for (const r of rows) { pts_all[r.id] = []; place_all[r.id] = []; run[r.id] = 0; }
+  const seen = {}, cnt = {};
+  pg.scored.forEach((ci, i) => {
+    const k = i + 1, snap = [];
+    for (const r of rows) {
+      const c = r.cells[String(ci)];
+      if (c) { seen[r.id] = true; run[r.id] += c.pts || 0; if (c.pos && c.status !== "DSQ") (cnt[r.id] ||= {})[c.pos] = ((cnt[r.id] || {})[c.pos] || 0) + 1; }
+      const tot = run[r.id] - (k === pg.scored.length ? (r.cpen || 0) : 0);
+      pts_all[r.id].push([k, tot]);
+      if (seen[r.id]) snap.push({ id: r.id, tot, name: (r.name || "").toLowerCase() });
+    }
+    snap.sort((a, b) => {
+      if (b.tot !== a.tot) return b.tot - a.tot;
+      for (let n = 1; n <= 20; n++) { const x = (cnt[a.id] || {})[n] || 0, y = (cnt[b.id] || {})[n] || 0; if (x !== y) return y - x; }
+      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+    });
+    snap.forEach((x, rank) => place_all[x.id].push([k, rank + 1]));
+  });
+  const order = rows.map((r, i) => ({ r, i })).sort((a, b) => (b.r.gross ?? b.r.total) - (a.r.gross ?? a.r.total) || a.i - b.i);
+  order.forEach((x, i) => { const pl = place_all[x.r.id]; if (pl.length && pl[pl.length - 1][0] === pg.scored.length) pl[pl.length - 1] = [pg.scored.length, i + 1]; });
+  return { pts_all, place_all };
+}
+
 function viewProgress() {
   const d = S.data, team = S.mode === "teams";
   const root = h("div", { class: "page" });
@@ -192,7 +219,9 @@ function viewProgress() {
     const t = S.mode === "teams", pg = d.progression[S.mode];
     updateDropsToggle();
     let rows = d.standings[S.mode], ptsOf = pg.pts, placeOf = pg.place;
-    if (!t && d.drop_worst && !dropsApplied() && pg.pts_all) {        // 'Show dropped points' unticked: every result counts, the places follow that total
+    if (!t && d.drop_worst && !dropsApplied()) {
+      if (!pg.pts_all) Object.assign(pg, grossProgression(d, pg));        // an older export: worked out here from the race cells
+        // 'Show dropped points' unticked: every result counts, the places follow that total
       rows = rows.map((r, i) => ({ r, i })).sort((a, b) => (b.r.gross ?? b.r.total) - (a.r.gross ?? a.r.total) || a.i - b.i).map((x) => x.r);
       ptsOf = pg.pts_all; placeOf = pg.place_all;
     }
