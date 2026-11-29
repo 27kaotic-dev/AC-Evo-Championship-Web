@@ -83,7 +83,7 @@ class LineChart {
     const pts = this.series.flatMap((s) => s.pts);
     this.legendRows = []; this.geo = null;
     if (!pts.length) {
-      g.fillStyle = C.dim; g.font = "13px 'Segoe UI', system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillStyle = C.dim; g.font = "13px Oxanium, 'Segoe UI', system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
       g.fillText("No data available", W / 2, H / 2); return;
     }
     const narrow = W < 640;
@@ -108,7 +108,7 @@ class LineChart {
       const f = (y - ylo) / (yhi - ylo);
       return plot.top + (o.invert ? f : 1 - f) * plot.h;
     };
-    g.font = "11px 'Segoe UI', system-ui, sans-serif";
+    g.font = "11px Oxanium, 'Segoe UI', system-ui, sans-serif";
     for (let v of yticks) {
       if (o.integer || o.invert) v = o.unit !== 1 ? pyRound(v / o.unit) * o.unit : pyRound(v);
       const yy = my(v);
@@ -129,7 +129,7 @@ class LineChart {
       const off = this.series.filter((s) => s.pts.some(([, y]) => y > yhi + 1e-9)).length;
       if (off) {
         const note = `${off} driver${off === 1 ? "" : "s"} beyond ${o.yfmt(yhi)} run along the top edge  -  hover a name for the real gap`;
-        g.font = "11px 'Segoe UI', system-ui, sans-serif";
+        g.font = "11px Oxanium, 'Segoe UI', system-ui, sans-serif";
         const nw = g.measureText(note).width + 16;
         g.fillStyle = C.panel2; g.fillRect(plot.left + 8, plot.top + 6, Math.min(nw, plot.w - 16), 20);
         g.fillStyle = C.dim; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(note, plot.left + 16, plot.top + 16);
@@ -174,28 +174,28 @@ class LineChart {
       g.fillStyle = safeColor(s.color); g.beginPath(); g.roundRect(W - legendW + 4, ly + 4, 12, 4, 2); g.fill();
       g.globalAlpha = 1;
       g.fillStyle = i === hov ? C.hi : C.text; g.textAlign = "left"; g.textBaseline = "middle";
-      g.font = `${i === hov ? "bold " : ""}11px 'Segoe UI', system-ui, sans-serif`;
+      g.font = `${i === hov ? "600 " : ""}11px Oxanium, 'Segoe UI', system-ui, sans-serif`;
       g.fillText(this.elide(g, s.label, legendW - 30), W - legendW + 22, ly + 8);
       g.globalAlpha = 1;
       ly += 18;
     }
-    g.font = "11px 'Segoe UI', system-ui, sans-serif";
+    g.font = "11px Oxanium, 'Segoe UI', system-ui, sans-serif";
     // the value at the point nearest the mouse
     if (hov !== null && this.hoverPt) {
       const [x, y] = this.hoverPt, px = mx(x), py = my(y);
       const s = this.series[hov], col = safeColor(s.color);
       const xl = this.xlabels[x] ?? String(x);
       const line2 = o.tipfmt ? o.tipfmt(hov, x, y) : `${xl}   ${o.yfmt(y)}`;       // tipfmt(series index, x, y): a text of its own for the box
-      g.font = "bold 11px 'Segoe UI', system-ui, sans-serif"; const w1 = g.measureText(s.label).width;
-      g.font = "11px 'Segoe UI', system-ui, sans-serif"; const w2 = g.measureText(line2).width;
+      g.font = "600 11px Oxanium, 'Segoe UI', system-ui, sans-serif"; const w1 = g.measureText(s.label).width;
+      g.font = "11px Oxanium, 'Segoe UI', system-ui, sans-serif"; const w2 = g.measureText(line2).width;
       const bw = Math.max(w1, w2) + 20, bh = 40;
       const bx = Math.max(2, px + 14 + bw < plot.right ? px + 14 : px - 14 - bw);       // a long box never runs off the left edge
       const by = py - bh - 10 > plot.top ? py - bh - 10 : py + 12;
       g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = C.tip; g.beginPath(); g.roundRect(bx, by, bw, bh, 7); g.fill(); g.stroke();
       g.strokeStyle = C.hi; g.lineWidth = 1.6; g.beginPath(); g.arc(px, py, 7, 0, Math.PI * 2); g.stroke();
       g.textAlign = "left"; g.textBaseline = "middle";
-      g.font = "bold 11px 'Segoe UI', system-ui, sans-serif"; g.fillStyle = col; g.fillText(s.label, bx + 10, by + 12);
-      g.font = "11px 'Segoe UI', system-ui, sans-serif"; g.fillStyle = C.text; g.fillText(line2, bx + 10, by + 28);
+      g.font = "600 11px Oxanium, 'Segoe UI', system-ui, sans-serif"; g.fillStyle = col; g.fillText(s.label, bx + 10, by + 12);
+      g.font = "11px Oxanium, 'Segoe UI', system-ui, sans-serif"; g.fillStyle = C.text; g.fillText(line2, bx + 10, by + 28);
     }
   }
 
@@ -253,8 +253,8 @@ class LineChart {
     const g = out.getContext("2d");
     g.fillStyle = cssVar("--bg"); g.fillRect(0, 0, out.width, out.height);
     g.textBaseline = "middle"; g.textAlign = "left";
-    g.fillStyle = cssVar("--text"); g.font = `bold ${16 * dpr}px 'Segoe UI', system-ui, sans-serif`; g.fillText(title, 14 * dpr, 20 * dpr);
-    g.fillStyle = cssVar("--dim"); g.font = `${12 * dpr}px 'Segoe UI', system-ui, sans-serif`; g.fillText(sub || "", 14 * dpr, 42 * dpr);
+    g.fillStyle = cssVar("--text"); g.font = `600 ${16 * dpr}px Oxanium, 'Segoe UI', system-ui, sans-serif`; g.fillText(title, 14 * dpr, 20 * dpr);
+    g.fillStyle = cssVar("--dim"); g.font = `${12 * dpr}px Oxanium, 'Segoe UI', system-ui, sans-serif`; g.fillText(sub || "", 14 * dpr, 42 * dpr);
     g.drawImage(src, 0, band);
     return new Promise((res) => out.toBlob(res, "image/png"));
   }
@@ -293,7 +293,7 @@ class BarChart {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const C = { panel: cssVar("--panel"), text: cssVar("--text"), dim: cssVar("--dim"), hover: cssVar("--row-hover"), tip: cssVar("--tip-bg"), hi: cssVar("--hi") };
     g.fillStyle = C.panel; g.fillRect(0, 0, W, H);
-    g.font = "13px 'Segoe UI', system-ui, sans-serif"; g.textBaseline = "middle";
+    g.font = "13px Oxanium, 'Segoe UI', system-ui, sans-serif"; g.textBaseline = "middle";
     if (!this.items.length) { g.fillStyle = C.dim; g.textAlign = "center"; g.fillText(this.empty, W / 2, H / 2); return; }
     const narrow = W < 560, lw = Math.min(narrow ? 130 : 280, Math.max(...this.items.map((i) => g.measureText(i.label).width)) + 16);
     const vmax = Math.max(...this.items.map((i) => i.value)) || 1, bx0 = lw + 18, bx1 = Math.max(lw + 40, W - 56);
@@ -310,12 +310,12 @@ class BarChart {
     if (this.hover !== null && this.mouse) {
       const lines = this.items[this.hover].tip || [];
       if (lines.length) {
-        g.font = "bold 12px 'Segoe UI', system-ui, sans-serif";
-        const w = Math.max(...lines.map((l, i) => { g.font = `${i ? "" : "bold "}12px 'Segoe UI', system-ui, sans-serif`; return g.measureText(l).width; })) + 20, h = lines.length * 18 + 12;
+        g.font = "600 12px Oxanium, 'Segoe UI', system-ui, sans-serif";
+        const w = Math.max(...lines.map((l, i) => { g.font = `${i ? "" : "600 "}12px Oxanium, 'Segoe UI', system-ui, sans-serif`; return g.measureText(l).width; })) + 20, h = lines.length * 18 + 12;
         const x = this.mouse.x + 14 + w < W ? this.mouse.x + 14 : this.mouse.x - 14 - w, y = Math.max(4, Math.min(H - h - 4, this.mouse.y - h / 2));
         g.fillStyle = C.tip; g.strokeStyle = safeColor(this.items[this.hover].color); g.lineWidth = 1.4;
         g.beginPath(); g.roundRect(x, y, w, h, 7); g.fill(); g.stroke();
-        lines.forEach((l, i) => { g.font = `${i ? "" : "bold "}12px 'Segoe UI', system-ui, sans-serif`; g.fillStyle = i ? C.text : safeColor(this.items[this.hover].color); g.textAlign = "left"; g.fillText(l, x + 10, y + 16 + i * 18); });
+        lines.forEach((l, i) => { g.font = `${i ? "" : "600 "}12px Oxanium, 'Segoe UI', system-ui, sans-serif`; g.fillStyle = i ? C.text : safeColor(this.items[this.hover].color); g.textAlign = "left"; g.fillText(l, x + 10, y + 16 + i * 18); });
       }
     }
   }
@@ -394,7 +394,7 @@ class PieChart {
     const C = { panel: cssVar("--panel"), panel2: cssVar("--panel2"), text: cssVar("--text"), dim: cssVar("--dim"), hover: cssVar("--row-hover"), tip: cssVar("--tip-bg") };
     g.fillStyle = C.panel; g.fillRect(0, 0, W, H);
     const total = this.items.reduce((s, i) => s + i.value, 0);
-    if (!total) { g.fillStyle = C.dim; g.font = "13px 'Segoe UI', system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(this.empty, W / 2, H / 2); return; }
+    if (!total) { g.fillStyle = C.dim; g.font = "13px Oxanium, 'Segoe UI', system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(this.empty, W / 2, H / 2); return; }
     const { cx, cy, R, lx, ly, kw, narrow } = g0, r = R * 0.58;
     let a = -Math.PI / 2;
     this.items.forEach((it, n) => {
@@ -409,10 +409,10 @@ class PieChart {
       g.restore();
       a += span;
     });
-    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = C.text; g.font = "bold 22px 'Segoe UI', system-ui, sans-serif"; g.fillText(String(this.centre[0]), cx, cy - 8);
-    g.fillStyle = C.dim; g.font = "12px 'Segoe UI', system-ui, sans-serif"; g.fillText(String(this.centre[1]), cx, cy + 14);
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = C.text; g.font = "600 22px Oxanium, 'Segoe UI', system-ui, sans-serif"; g.fillText(String(this.centre[0]), cx, cy - 8);
+    g.fillStyle = C.dim; g.font = "12px Oxanium, 'Segoe UI', system-ui, sans-serif"; g.fillText(String(this.centre[1]), cx, cy + 14);
     // the key
-    g.font = "13px 'Segoe UI', system-ui, sans-serif"; g.textAlign = "left";
+    g.font = "13px Oxanium, 'Segoe UI', system-ui, sans-serif"; g.textAlign = "left";
     const y0 = narrow ? ly : Math.max(12, (H - this.items.length * PieChart.ROW) / 2);
     this.items.forEach((it, n) => {
       const y = y0 + n * PieChart.ROW, mid = y + (PieChart.ROW - 2) / 2;
@@ -430,7 +430,7 @@ class PieChart {
   tooltip(g, W, H, C) {
     const it = this.items[this.hover], lines = it.tip || [];
     if (!lines.length) return;
-    const fnt = (i) => `${i ? "" : "bold "}12px 'Segoe UI', system-ui, sans-serif`;
+    const fnt = (i) => `${i ? "" : "600 "}12px Oxanium, 'Segoe UI', system-ui, sans-serif`;
     const w = Math.max(...lines.map((l, i) => { g.font = fnt(i); return g.measureText(l).width; })) + 20, h = lines.length * 18 + 12;
     const x = Math.max(4, Math.min(W - w - 4, this.mouse.x + 14)), y = Math.max(4, Math.min(H - h - 4, this.mouse.y - h / 2));
     g.fillStyle = C.tip; g.strokeStyle = safeColor(it.color); g.lineWidth = 1.4; g.beginPath(); g.roundRect(x, y, w, h, 7); g.fill(); g.stroke();
