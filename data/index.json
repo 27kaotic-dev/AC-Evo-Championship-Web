@@ -5,27 +5,27 @@
     "state": "live",
     "rounds": 5,
     "races": 10,
-    "done": 4,
-    "drivers": 16,
-    "last": "R2  Oulton Park  ·  Race 2",
-    "last_date": "2026-11-26",
-    "next": "R3  NÜRBURGRING SPRINT  ·  Race 1",
-    "next_date": "",
+    "done": 6,
+    "drivers": 18,
+    "last": "R3  Nurburgring  ·  Race 2",
+    "last_date": "2026-12-03",
+    "next": "R4  CIRCUIT OF THE AMERICAS (NATIONAL)  ·  Race 1",
+    "next_date": "2026-12-10",
     "top": [
       [
         "Josh McLaughlin",
-        50.0
-      ],
-      [
-        "jman jman",
-        48.0
+        96.0
       ],
       [
         "Jacob Wadsworth",
-        46.0
+        91.0
+      ],
+      [
+        "Leigh Perko",
+        82.0
       ]
     ],
-    "updated": "2026-11-26",
+    "updated": "2026-12-05",
     "archived": false
   },
   {
